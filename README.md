@@ -5,10 +5,11 @@
 <p align="center">
   <a href="https://robota-ai.github.io/robota-rsi/"><img src="assets/readme/project.svg" alt="Project page" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf"><img src="assets/readme/report.svg" alt="Tech Report" height="34"></a>
+  <a href="https://robota-ai.github.io/robota-rsi/tools.html"><img src="assets/readme/harness.svg" alt="Harness" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/blog.html"><img src="assets/readme/blog.svg" alt="Blog" height="34"></a>
 </p>
 
-<p align="center"><strong>Code release: coming in two weeks.</strong></p>
+<p align="center"><strong>Code release: Coming in two weeks</strong></p>
 
 ## Two-minute overview
 
@@ -46,7 +47,7 @@ Task-specific post-training in real-to-sim reconstructions transfers to robot ex
 </p>
 
 1. **Pre-training** learns one shared strategy and executable library across RoboDojo tasks.
-2. **Consolidation** packages tool compositions, checks, and recovery into native skills, producing Robota-Harness.
+2. **Consolidation** packages tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness.
 3. **Post-training** adapts the strategy of a separate copy to each new task while retaining the inherited skills.
 
 The pretrained and consolidated harnesses developed with Opus 5.5 also transfer unchanged to PEAR and GPT-6.2 Astra.
