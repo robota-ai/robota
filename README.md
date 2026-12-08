@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/readme/overview.png" width="100%" alt="Robota-RSI evolves one shared harness and adapts it to new tasks.">
-</p>
+<h1 align="center">Robota-RSI</h1>
 
 <h3 align="center">Toward Unified Harness Pre-Training, Consolidation,<br>and Post-Training for Robot-Use Agents</h3>
 
@@ -12,7 +10,15 @@
 
 <p align="center"><strong>Code release: coming in two weeks.</strong></p>
 
+## Two-minute overview
+
+https://github.com/user-attachments/assets/45ccd8f1-f65c-42fa-b719-c955f43139cc
+
 Robota-RSI uses coding agents to improve harness instructions and executable tools from execution feedback, while model weights remain fixed. The resulting **Robota-Harness** provides a shared strategy and reusable skills for robot tasks.
+
+<p align="center">
+  <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf#page=1"><img src="assets/readme/paper-teaser.png" width="100%" alt="Paper overview: Robota-RSI evolves Robota-Harness, with shared tools that transfer across tasks, backbones, and platforms."></a>
+</p>
 
 ## Robot demos
 
@@ -36,7 +42,7 @@ Task-specific post-training in real-to-sim reconstructions transfers to robot ex
 ## One shared harness, then task adaptation
 
 <p align="center">
-  <a href="assets/readme/workflow.png"><img src="assets/readme/workflow.png" width="100%" alt="Shared pre-training learns one strategy and tool library. Consolidation produces reusable native skills. Post-training adapts a separate strategy for each target task."></a>
+  <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf#page=4"><img src="assets/readme/paper-lifecycle.png" width="100%" alt="Paper lifecycle figure: shared harness pre-training and consolidation produce Robota-Harness, followed by separate adaptation to each target task."></a>
 </p>
 
 1. **Pre-training** learns one shared strategy and executable library across RoboDojo tasks.
