@@ -83,3 +83,22 @@ On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task
 </details>
 
 For the full method and evaluation, see the [Tech Report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf). The [blog](https://robota-ai.github.io/robota-rsi/blog.html) explains the harness lifecycle with tool examples and task studies.
+
+## Citation
+
+[BibTeX file](CITATION.bib)
+
+```bibtex
+@techreport{liu2026robotarsi,
+  title  = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
+            and Post-Training for Robot-Use Agents},
+  author = {Liu, Yunze and Wang, Jing and Cao, Jin and Ge, Haonan and
+            He, Wenkun and Zhang, Zhuoyang and Niu, Dantong and Liu, Yunong and
+            Li, Boyi and Dong, Zhen and Zhu, Yuke and Fan, Linxi and Han, Song and
+            Cai, Han},
+  institution = {NVIDIA},
+  year   = {2026},
+  month  = dec,
+  url    = {https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf}
+}
+```
