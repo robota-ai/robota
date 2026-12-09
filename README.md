@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://robota-ai.github.io/robota-rsi/tools.html#terminal"><img src="assets/readme/demo.svg" alt="Try our demos" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/"><img src="assets/readme/project.svg" alt="Project page" height="34"></a>
-  <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf"><img src="assets/readme/report.svg" alt="Tech Report" height="34"></a>
+  <a href="https://arxiv.org/abs/2612.13193"><img src="assets/readme/report.svg" alt="Tech Report" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/tools.html"><img src="assets/readme/harness.svg" alt="Harness" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/blog.html"><img src="assets/readme/blog.svg" alt="Blog" height="34"></a>
 </p>
@@ -31,8 +31,9 @@
 
 ## What's New
 
+- **2026.12.09**: The paper is now available on [arXiv](https://arxiv.org/abs/2612.13193).
 - **2026.12.09**: The [blog](https://robota-ai.github.io/robota-rsi/blog.html) and the [demo](https://robota-ai.github.io/robota-rsi/tools.html#terminal) are out. Try the demo in your own terminal.
-- **2026.12.08**: Robota-RSI is released. Visit the [website](https://robota-ai.github.io/robota-rsi/) and read the [tech report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf).
+- **2026.12.08**: Robota-RSI is released. Visit the [website](https://robota-ai.github.io/robota-rsi/) and read the [tech report](https://arxiv.org/abs/2612.13193).
 
 ## TL;DR
 
@@ -51,7 +52,7 @@ With Opus 5.5, Robota-Harness raises RoboDojo success from **9.1% to 49.4%** and
 https://github.com/user-attachments/assets/45ccd8f1-f65c-42fa-b719-c955f43139cc
 
 <p align="center">
-  <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf#page=1"><img src="assets/readme/paper-teaser.png" width="100%" alt="Paper overview: Robota-RSI evolves Robota-Harness, with shared tools that transfer across tasks, backbones, and platforms."></a>
+  <a href="https://arxiv.org/pdf/2612.13193#page=1"><img src="assets/readme/paper-teaser.png" width="100%" alt="Paper overview: Robota-RSI evolves Robota-Harness, with shared tools that transfer across tasks, backbones, and platforms."></a>
 </p>
 
 ## Highlights
@@ -90,7 +91,7 @@ Task-specific post-training in real-to-sim reconstructions of a dual-arm YAM cel
 ## How it works
 
 <p align="center">
-  <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf#page=4"><img src="assets/readme/paper-lifecycle.png" width="100%" alt="Paper lifecycle figure: shared harness pre-training and consolidation produce Robota-Harness, followed by separate adaptation to each target task."></a>
+  <a href="https://arxiv.org/pdf/2612.13193#page=4"><img src="assets/readme/paper-lifecycle.png" width="100%" alt="Paper lifecycle figure: shared harness pre-training and consolidation produce Robota-Harness, followed by separate adaptation to each target task."></a>
 </p>
 
 A harness **H = (P, ℒ)** pairs a strategy **P** with an executable library **ℒ**. Episode memory resets between runs; learned instructions and code persist.
@@ -187,7 +188,7 @@ From the same initial state, the model without a harness made 43 calls and ran o
 </table>
 </details>
 
-For the full method and evaluation, see the [Tech Report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf). The [blog](https://robota-ai.github.io/robota-rsi/blog.html) walks through the harness lifecycle with tool examples and task studies.
+For the full method and evaluation, see the [Tech Report](https://arxiv.org/abs/2612.13193). The [blog](https://robota-ai.github.io/robota-rsi/blog.html) walks through the harness lifecycle with tool examples and task studies.
 
 ## Release
 
@@ -197,23 +198,24 @@ For the full method and evaluation, see the [Tech Report](https://robota-ai.gith
 
 ## Citation
 
-If you find Robota-RSI useful, please cite the [tech report](CITATION.bib):
+Cite the [paper](https://arxiv.org/abs/2612.13193) using the following [BibTeX](CITATION.bib):
 
 ```bibtex
-@techreport{liu2026robotarsi,
-  title  = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
-            and Post-Training for Robot-Use Agents},
-  author = {Liu, Yunze and Wang, Jing and Cao, Jin and Ge, Haonan and
-            He, Wenkun and Zhang, Zhuoyang and Niu, Dantong and Liu, Yunong and
-            Li, Boyi and Dong, Zhen and Zhu, Yuke and Fan, Linxi and Han, Song and
-            Cai, Han},
-  institution = {NVIDIA},
-  year   = {2026},
-  month  = dec,
-  url    = {https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf}
+@misc{liu2026robotarsiunifiedharnesspretraining,
+  title = {Robota-RSI: Toward Unified Harness Pre-Training, Consolidation,
+           and Post-Training for Robot-Use Agents},
+  author = {Yunze Liu and Jing Wang and Jin Cao and Haonan Ge and
+            Wenkun He and Zhuoyang Zhang and Dantong Niu and Yunong Liu and
+            Boyi Li and Zhen Dong and Yuke Zhu and Linxi "Jim" Fan and
+            Song Han and Han Cai},
+  year = {2026},
+  eprint = {2612.13193},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.13193}
 }
 ```
 
 <p align="center">
-  <sub><a href="https://robota-ai.github.io/robota-rsi/">Project page</a> · <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf">Tech Report</a> · <a href="https://robota-ai.github.io/robota-rsi/tools.html">Harness</a> · <a href="https://robota-ai.github.io/robota-rsi/blog.html">Blog</a></sub>
+  <sub><a href="https://robota-ai.github.io/robota-rsi/">Project page</a> · <a href="https://arxiv.org/abs/2612.13193">Tech Report</a> · <a href="https://robota-ai.github.io/robota-rsi/tools.html">Harness</a> · <a href="https://robota-ai.github.io/robota-rsi/blog.html">Blog</a></sub>
 </p>
