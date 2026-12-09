@@ -1,5 +1,10 @@
 <p align="center">
-  <a href="https://robota-ai.github.io/robota-rsi/"><img src="assets/readme/banner.svg" width="100%" alt="Robota-RSI: Towards a unified, efficient harness. Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents. One shared Robota-Harness serves five model backbones and four platforms."></a>
+  <a href="https://robota-ai.github.io/robota-rsi/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.svg">
+      <img src="assets/readme/banner-light.svg" width="100%" alt="Robota-RSI: Towards a unified, efficient harness.">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
