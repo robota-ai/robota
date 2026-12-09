@@ -23,6 +23,10 @@
 
 ---
 
+## What's New
+
+- **2026.12.08**: Robota-RSI is released. Visit the [website](https://robota-ai.github.io/robota-rsi/) and read the [tech report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf).
+
 ## TL;DR
 
 **Robota-RSI trains a harness the way models are trained, while the model weights stay fixed.** A coding agent revises one shared *strategy* (instructions) and *executable library* (tools) from execution feedback, in three stages:
