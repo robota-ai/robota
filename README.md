@@ -45,7 +45,7 @@
 | **02** | **Consolidation** | Recurring tool sequences become native skills with checks and bounded recovery | **Robota-Harness** |
 | **03** | **Post-training** | A separate copy adapts its strategy to each new task over the inherited skills | One strategy per task |
 
-With Opus 5.5, Robota-Harness raises RoboDojo success from **9.1% to 49.4%** and runs **1.49× faster at 45.5% lower model cost** after consolidation. The same harness transfers unchanged to other backbones and, with a platform adapter, to LIBERO.
+With Opus 5.5, Robota-Harness raises RoboDojo success from **9.1% to 49.4%** and runs **1.49× faster at 45.5% lower model cost** after consolidation. The same harness transfers unchanged to other backbones and, with a platform adapter, to LIBERO, where it lifts the open-weight base Qwen3.8-27B from **2% to 38%** success (1/48 → 18/48).
 
 ## Two-minute overview
 
