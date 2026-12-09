@@ -24,7 +24,7 @@
   <sub><sup>*</sup> Equal contribution&nbsp;&nbsp;·&nbsp;&nbsp;<sup>†</sup> Corresponding author</sub>
 </p>
 
-<p align="center"><strong>Code fully release: coming in two weeks</strong></p>
+<p align="center"><strong>Full code release: coming in two weeks</strong></p>
 
 ---
 
