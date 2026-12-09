@@ -1,6 +1,6 @@
-<h1 align="center">Robota-RSI</h1>
-
-<h3 align="center">Toward Unified Harness Pre-Training, Consolidation,<br>and Post-Training for Robot-Use Agents</h3>
+<p align="center">
+  <a href="https://robota-ai.github.io/robota-rsi/"><img src="assets/readme/banner.svg" width="100%" alt="Robota-RSI: Towards a unified, efficient harness. Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents. One shared Robota-Harness serves five model backbones and four platforms."></a>
+</p>
 
 <p align="center">
   <a href="https://robota-ai.github.io/robota-rsi/"><img src="assets/readme/project.svg" alt="Project page" height="34"></a>
@@ -9,21 +9,57 @@
   <a href="https://robota-ai.github.io/robota-rsi/blog.html"><img src="assets/readme/blog.svg" alt="Blog" height="34"></a>
 </p>
 
-<p align="center"><strong>Code release: Coming in two weeks</strong></p>
+<p align="center">
+  Yunze Liu<sup>*</sup>, Jing Wang<sup>*</sup>, Jin Cao<sup>*</sup>, Haonan Ge<sup>*</sup>,
+  Wenkun He, Zhuoyang Zhang, Dantong Niu, Yunong Liu,<br>
+  Boyi Li, Zhen Dong, Yuke Zhu, Linxi "Jim" Fan, Song Han, Han Cai<sup>†</sup>
+  <br><br>
+  <strong>NVIDIA</strong>
+  <br>
+  <sub><sup>*</sup> Equal contribution&nbsp;&nbsp;·&nbsp;&nbsp;<sup>†</sup> Corresponding author</sub>
+</p>
+
+<p align="center"><strong>Code release: coming in two weeks</strong></p>
+
+---
+
+## TL;DR
+
+**Robota-RSI trains a harness the way models are trained, while the model weights stay fixed.** A coding agent revises one shared *strategy* (instructions) and *executable library* (tools) from execution feedback, in three stages:
+
+| | Stage | What changes | Output |
+| :-: | --- | --- | --- |
+| **01** | **Pre-training** | One strategy and tool library, revised across all RoboDojo source tasks | One shared harness |
+| **02** | **Consolidation** | Recurring tool sequences become native skills with checks and bounded recovery | **Robota-Harness** |
+| **03** | **Post-training** | A separate copy adapts its strategy to each new task over the inherited skills | One strategy per task |
+
+With Opus 5.5, Robota-Harness raises RoboDojo success from **9.1% to 49.4%** and runs **1.49× faster at 45.5% lower model cost** after consolidation. The same harness transfers unchanged to other backbones and, with a platform adapter, to LIBERO.
 
 ## Two-minute overview
 
 https://github.com/user-attachments/assets/45ccd8f1-f65c-42fa-b719-c955f43139cc
 
-Robota-RSI uses coding agents to improve harness instructions and executable tools from execution feedback, while model weights remain fixed. The resulting **Robota-Harness** provides a shared strategy and reusable skills for robot tasks.
-
 <p align="center">
   <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf#page=1"><img src="assets/readme/paper-teaser.png" width="100%" alt="Paper overview: Robota-RSI evolves Robota-Harness, with shared tools that transfer across tasks, backbones, and platforms."></a>
 </p>
 
+## Highlights
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/results-dark.svg">
+    <img src="assets/readme/results-light.svg" width="100%" alt="RoboDojo success with and without Robota-Harness: Opus 5.5 9.1% to 49.4%, GPT-6.2 Astra 40.0% to 65.3%, Kimi K3.1 Pro 5.6% to 25.3%, PEAR 2.1% to 24.4%. Consolidation is 1.49 times faster at 45.5% lower model cost; LIBERO-Long success rises from 56% to 80%; RoboWild progress reaches 0.488 versus 0.293 from scratch.">
+  </picture>
+</p>
+
+- 🧠 **One harness, many backbones.** Learned with Opus 5.5 and used as is, Robota-Harness lifts GPT-6.2 Astra to **65.3%**, Kimi K3.1 Pro to **25.3%**, and the open 27B PEAR from **2.1% to 24.4%** on RoboDojo.
+- ⚡ **Consolidation makes it faster and better.** Native skills raise Opus 5.5 from 38.5% to 49.4%, and on jointly solved layouts cut output tokens per episode from 18,046 to 5,846 (**−67.6%**).
+- 🔁 **Transfers to a new platform.** With a new adapter, the same strategy and tools drive a single-arm Panda in LIBERO: Opus 5.5 goes from **56% to 80%** on LIBERO-Long with median model calls falling from **33 to 5**.
+- 🌱 **A better start for new tasks.** After 30 post-training updates per task on ten RoboWild tasks, Robota-Harness reaches **0.488** mean progress, against 0.293 from scratch.
+
 ## Robot demos
 
-Task-specific post-training in real-to-sim reconstructions transfers to robot execution.
+Task-specific post-training in real-to-sim reconstructions of a dual-arm YAM cell transfers to the robot.
 
 <table>
   <tr>
@@ -35,37 +71,94 @@ Task-specific post-training in real-to-sim reconstructions transfers to robot ex
     <td><a href="https://robota-ai.github.io/robota-rsi/assets/logo-demo.mp4"><img src="assets/readme/logo-assembly.gif" width="100%" alt="Two robot arms assemble a target logo from tiles. Click to watch the full Logo Assembly demo."></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://robota-ai.github.io/robota-rsi/assets/kong-demo.mp4">▶ Watch full demo</a></td>
-    <td align="center"><a href="https://robota-ai.github.io/robota-rsi/assets/logo-demo.mp4">▶ Watch full demo</a></td>
+    <td align="center"><sub>Reorient tiles, form a kong, draw a replacement tile</sub><br><a href="https://robota-ai.github.io/robota-rsi/assets/kong-demo.mp4">▶ Watch full demo</a></td>
+    <td align="center"><sub>Place tiles repeatedly to assemble the target logo</sub><br><a href="https://robota-ai.github.io/robota-rsi/assets/logo-demo.mp4">▶ Watch full demo</a></td>
   </tr>
 </table>
 
-## One shared harness, then task adaptation
+## How it works
 
 <p align="center">
   <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf#page=4"><img src="assets/readme/paper-lifecycle.png" width="100%" alt="Paper lifecycle figure: shared harness pre-training and consolidation produce Robota-Harness, followed by separate adaptation to each target task."></a>
 </p>
 
-1. **Pre-training** learns one shared strategy and executable library across RoboDojo tasks.
-2. **Consolidation** packages tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness.
+A harness **H = (P, ℒ)** pairs a strategy **P** with an executable library **ℒ**. Episode memory resets between runs; learned instructions and code persist.
+
+1. **Pre-training** compares executions with stronger task-specific references on matched layouts, merges reusable changes into one shared strategy and library, and selects candidates by suite-level results across RoboDojo.
+2. **Consolidation** packages tool compositions, checks, and recovery into skills exposed as native tools, producing **Robota-Harness**.
 3. **Post-training** adapts the strategy of a separate copy to each new task while retaining the inherited skills.
 
-The pretrained and consolidated harnesses developed with Opus 5.5 also transfer unchanged to PEAR and GPT-6.2 Astra.
+The pre-trained and consolidated harnesses developed with Opus 5.5 transfer unchanged to PEAR and GPT-6.2 Astra; no backbone-specific RSI is needed.
+
+## Native tools
+
+The model picks a skill; the tool executes its steps, checks the outcome, and returns a compact result. Robota-Harness exposes **42 native tools** in five families:
+
+| Family | Examples |
+| --- | --- |
+| 👁️ Perception & geometry | `locate` · `locate_all` · `heights` · `triangulate` · `back_project` |
+| 🧭 Planning | `plan_to` · `move_ee` · `home` · `act` |
+| 🦾 Manipulation | `carry` · `place` · `insert` · `pour` · `stand_up` · `press` · `push_bar` |
+| ✅ Verification | grip, placement and depth checks that run inside tools |
+| 🩹 Local recovery | `nudge` · `park` · bounded re-pick inside tools |
+
+A recorded LIBERO-Long episode with Opus 5.5 + Robota-Harness, solved in four calls and 264 native steps:
+
+```text
+task: put the black bowl in the bottom drawer of the cabinet and close it
+
+1 ▸ locate(text_prompt="black bowl")
+  ◂ found · 10.8 × 10.7 × 5.0 cm
+2 ▸ locate(text_prompt="open drawer interior")
+  ◂ found · center (66.3, 15.8) cm
+3 ▸ carry(object="black bowl", into="open drawer interior", to={x: 66.3, y: 15.8})
+  ◂ ok · 1 try · 24 checked steps: pre-grasp → approach → close → test lift → hang check → … → release
+4 ▸ shut(what="open drawer", toward={x: 66, y: 35})
+  ◂ pushed 16.5 cm · episode ends in success
+```
+
+From the same initial state, the model without a harness made 43 calls and ran out of its 520-step budget. All 42 tools are on the **[Harness page](https://robota-ai.github.io/robota-rsi/tools.html)**.
 
 ## Results
 
-Robota-Harness success rates on **34 RoboDojo configurations**, with 10 episodes per configuration:
+**RoboDojo**: success over 34 configurations, 340 episodes per setting.
 
-| Backbone | Harness origin | Success |
-| --- | --- | ---: |
-| Opus 5.5 | Pre-trained and consolidated on Opus 5.5 | **49.4%** |
-| PEAR | Direct transfer from Opus 5.5 | **24.4%** |
-| GPT-6.2 Astra | Direct transfer from Opus 5.5 | **65.3%** |
+| Backbone | Without harness | Harness pre-training | Robota-Harness |
+| --- | ---: | ---: | ---: |
+| Opus 5.5 | 9.1% | 38.5% | **49.4%** |
+| GPT-6.2 Astra | 40.0% | 48.5% | **65.3%** |
+| PEAR (Qwen3.8-27B) | 2.1% | 16.8% | **24.4%** |
+| Kimi K3.1 Pro | 5.6% | – | **25.3%** |
 
-On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task progress of **0.488**, compared with **0.293** from scratch after 30 updates per task.
+**Consolidation**: Opus 5.5, means over the 101 layouts both learned harnesses solve.
+
+| | Harness pre-training | Robota-Harness | Change |
+| --- | ---: | ---: | ---: |
+| Time per episode | 10.12 min | 6.81 min | **1.49× faster** |
+| Model cost per episode | $1.266 | $0.690 | **−45.5%** |
+| Output tokens per episode | 18,046 | 5,846 | **−67.6%** |
+
+**LIBERO**: a new platform adapter, same strategy and native tools.
+
+| Setting | Success | Model cost / episode | Model calls (median) |
+| --- | ---: | ---: | ---: |
+| Opus 5.5, without harness | 28/50 (56%) | $1.19 | 33 |
+| Opus 5.5 + Robota-Harness | **40/50 (80%)** | **$0.29** | **5** |
+| Qwen3.8-27B, without harness | 1/48 (2%) | – | 26 |
+| Qwen3.8-27B + Robota-Harness | **18/48 (38%)** | – | **5.5** |
+
+<sub>Opus 5.5: 10 LIBERO-Long tasks, five unseen initial states each. Qwen3.8-27B: 10 LIBERO-Goal and 2 LIBERO-Long tasks, four initial states each.</sub>
+
+**RoboWild post-training**: ten Mobile ALOHA tasks, 30 updates per task, four test runs per task.
+
+| Starting point | Mean final progress | Successes |
+| --- | ---: | ---: |
+| From scratch | 0.293 | 1/40 |
+| Harness pre-training | 0.392 | 2/40 |
+| Robota-Harness | **0.488** | **6/40** |
 
 <details>
-<summary><strong>Watch the shared harness in RoboDojo</strong></summary>
+<summary><strong>🎬 Watch the shared harness in RoboDojo</strong></summary>
 <br>
 <table>
   <tr>
@@ -83,11 +176,17 @@ On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task
 </table>
 </details>
 
-For the full method and evaluation, see the [Tech Report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf). The [blog](https://robota-ai.github.io/robota-rsi/blog.html) explains the harness lifecycle with tool examples and task studies.
+For the full method and evaluation, see the [Tech Report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf). The [blog](https://robota-ai.github.io/robota-rsi/blog.html) walks through the harness lifecycle with tool examples and task studies.
+
+## Release
+
+- [x] Tech report
+- [x] Project page, Harness page and blog
+- [ ] Robota-Harness code: coming in two weeks
 
 ## Citation
 
-[BibTeX file](CITATION.bib)
+If you find Robota-RSI useful, please cite the [tech report](CITATION.bib):
 
 ```bibtex
 @techreport{liu2026robotarsi,
@@ -103,3 +202,7 @@ For the full method and evaluation, see the [Tech Report](https://robota-ai.gith
   url    = {https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf}
 }
 ```
+
+<p align="center">
+  <sub><a href="https://robota-ai.github.io/robota-rsi/">Project page</a> · <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf">Tech Report</a> · <a href="https://robota-ai.github.io/robota-rsi/tools.html">Harness</a> · <a href="https://robota-ai.github.io/robota-rsi/blog.html">Blog</a></sub>
+</p>
