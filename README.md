@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://robota-ai.github.io/robota-rsi/tools.html#terminal"><img src="assets/readme/demo.svg" alt="Try our demos" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/"><img src="assets/readme/project.svg" alt="Project page" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf"><img src="assets/readme/report.svg" alt="Tech Report" height="34"></a>
   <a href="https://robota-ai.github.io/robota-rsi/tools.html"><img src="assets/readme/harness.svg" alt="Harness" height="34"></a>
@@ -30,6 +31,7 @@
 
 ## What's New
 
+- **2026.12.09**: The [blog](https://robota-ai.github.io/robota-rsi/blog.html) and the [demo](https://robota-ai.github.io/robota-rsi/tools.html#terminal) are out. Try the demo in your own terminal.
 - **2026.12.08**: Robota-RSI is released. Visit the [website](https://robota-ai.github.io/robota-rsi/) and read the [tech report](https://robota-ai.github.io/robota-rsi/assets/robota-rsi-report.pdf).
 
 ## TL;DR
