@@ -26,7 +26,7 @@
 </p>
 
 <p align="center"><strong>Full code release: coming in two weeks</strong></p>
-
+<p align="center"><strong>If our demo is good for you, please star and wait for release!</strong></p>
 ---
 
 ## What's New
